@@ -100,6 +100,32 @@ static std::string Apply(std::string const& zipData)
     return {};
 }
 
+// "HTTP 404", or "network error 12029" for a negative status (WinHTTP error,
+// see HttpClient).
+static std::string describe(int status)
+{
+    return status < 0
+        ? "network error " + std::to_string(-status)
+        : "HTTP " + std::to_string(status);
+}
+
+// One more try on a network error: the release files come from another host
+// (release-assets.githubusercontent.com) than the update check.
+static void get(pt::Http::HttpClient* http, std::string const& url, std::function<void(int, std::string const&)> const& done,
+    pt::Http::HttpClient::ProgressCallback const& progress = nullptr, bool retry = true)
+{
+    http->Get(url, [=](int status, std::string const& body)
+    {
+        if (status <= 0 && retry)
+        {
+            BOOST_LOG_TRIVIAL(info) << "Retrying " << url;
+            return get(http, url, done, progress, false);
+        }
+
+        done(status, body);
+    }, progress);
+}
+
 void UpdateInstaller::Install(wxFrame* frame, std::string const& zipUrl, std::string const& sumsUrl)
 {
     BOOST_LOG_TRIVIAL(info) << "Installing update from " << zipUrl;
@@ -117,13 +143,18 @@ void UpdateInstaller::Install(wxFrame* frame, std::string const& zipUrl, std::st
         frame,
         wxPD_APP_MODAL | wxPD_AUTO_HIDE);
 
-    http->Get(sumsUrl, [=](int status, std::string const& sums)
+    get(http, sumsUrl, [=](int status, std::string const& sums)
     {
+        if (status != 200)
+        {
+            return Fail(frame, progress, "could not download SHA256SUMS.txt (" + describe(status) + ")");
+        }
+
         std::string expected = FindChecksum(sums, zipName);
 
-        if (status != 200 || expected.empty())
+        if (expected.empty())
         {
-            return Fail(frame, progress, "no checksum for " + zipName);
+            return Fail(frame, progress, "no checksum for " + zipName + " in SHA256SUMS.txt");
         }
 
         auto onProgress = [=](int64_t received, int64_t total)
@@ -137,11 +168,11 @@ void UpdateInstaller::Install(wxFrame* frame, std::string const& zipUrl, std::st
             else { progress->Pulse(message); }
         };
 
-        http->Get(zipUrl, [=](int status, std::string const& zipData)
+        get(http, zipUrl, [=](int status, std::string const& zipData)
         {
             if (status != 200 || zipData.empty())
             {
-                return Fail(frame, progress, "download failed (HTTP " + std::to_string(status) + ")");
+                return Fail(frame, progress, "could not download " + zipName + " (" + describe(status) + ")");
             }
 
             progress->Update(999, i18n("update_installing"));

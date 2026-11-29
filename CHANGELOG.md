@@ -3,6 +3,15 @@
 Versions follow [Semantic Versioning](https://semver.org). A release is a
 `vX.Y.Z` tag; its notes are the matching section below.
 
+## Unreleased
+
+### Fixed
+
+- **Download and install** said "no checksum" when the checksum file could
+  not be downloaded at all. It now says that the download failed and why,
+  tries once more, and the log names the address that failed. Downloads go
+  through the proxy set in the Windows settings.
+
 ## 0.28.1
 
 ### Fixed

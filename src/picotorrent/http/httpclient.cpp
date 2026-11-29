@@ -4,6 +4,8 @@
 #include <sstream>
 #include <tuple>
 
+#include <boost/log/trivial.hpp>
+
 wxDEFINE_EVENT(ptEVT_HTTP_RESPONSE, wxCommandEvent);
 wxDEFINE_EVENT(ptEVT_HTTP_PROGRESS, wxThreadEvent);
 
@@ -20,6 +22,7 @@ struct State
     pt::Http::HttpClient::ProgressCallback progress;
     HINTERNET hConnect;
     HINTERNET hRequest;
+    std::wstring url;
     std::stringstream response;
     DWORD dataSize = 0;
     DWORD totalSize = 0;
@@ -32,9 +35,13 @@ using pt::Http::HttpClient;
 
 HttpClient::HttpClient()
 {
+    // 4 is WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY (Windows 8.1), hidden by our
+    // _WIN32_WINNT: the proxy set in the Windows settings, as browsers use it.
+    // DEFAULT_PROXY only knew the separate WinHTTP proxy (netsh), so behind a
+    // system proxy the downloads went out directly and could fail.
     m_session = WinHttpOpen(
         L"RePicoTorrent/1.0",
-        WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+        4,
         WINHTTP_NO_PROXY_NAME,
         WINHTTP_NO_PROXY_BYPASS,
         WINHTTP_FLAG_ASYNC);
@@ -107,6 +114,7 @@ void HttpClient::Get(wxString const& url, std::function<void(int, std::string co
     state->client = this;
     state->hConnect = hConnect;
     state->hRequest = hRequest;
+    state->url = url.ToStdWstring();
 
     WinHttpSendRequest(
         hRequest,
@@ -229,7 +237,12 @@ void HttpClient::StatusCallbackProxy(HINTERNET, DWORD_PTR dwContext, DWORD dwInt
     {
         // Without this the callback never fired on a network error: the caller
         // waited forever and State (plus both HINTERNET handles) leaked.
-        state->statusCode = 0;
+        // The negative WinHTTP error tells it apart from an HTTP status.
+        auto result = static_cast<WINHTTP_ASYNC_RESULT*>(lpStatusInformation);
+        state->statusCode = -static_cast<int>(result->dwError);
+
+        BOOST_LOG_TRIVIAL(warning) << "HTTP request failed with WinHTTP error " << result->dwError
+            << ": " << wxString(state->url).ToStdString();
 
         wxCommandEvent evt(ptEVT_HTTP_RESPONSE);
         evt.SetClientData(state);
