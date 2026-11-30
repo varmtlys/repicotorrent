@@ -75,6 +75,8 @@
     "max_uploads": "Augšupiel. skaits",
     "max_uploads_help": "(-1: neierobežots)",
     "sequential_download": "Secīga lejupielāde",
+    "checking_for_update": "Meklē atjauninājumus…",
+    "update_check_failed": "Neizdevās pārbaudīt atjauninājumus ({0}).",
     "state_checking_queued": "Gaida pārbaudi",
     "download_order": "Lejupielādes secība",
     "download_order_normal": "Parastā (vispirms retās daļas)",

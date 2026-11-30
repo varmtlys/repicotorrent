@@ -85,6 +85,8 @@
     "max_uploads": "Макс. отдача",
     "max_uploads_help": "(-1: неограниченно)",
     "sequential_download": "Последовательная загрузка",
+    "checking_for_update": "Проверка обновлений…",
+    "update_check_failed": "Не удалось проверить обновления ({0}).",
     "state_checking_queued": "В очереди на проверку",
     "download_order": "Порядок загрузки",
     "download_order_normal": "Обычный (сначала редкие части)",

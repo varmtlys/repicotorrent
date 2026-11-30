@@ -61,6 +61,8 @@
     "dl_limit": "DL limit",
     "ul_limit": "UL limit",
     "sequential_download": "Sequential download",
+    "checking_for_update": "Checking for updates…",
+    "update_check_failed": "Could not check for updates ({0}).",
     "state_checking_queued": "Queued for checking",
     "download_order": "Download order",
     "download_order_normal": "Normal (rarest pieces first)",

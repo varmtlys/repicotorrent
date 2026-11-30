@@ -79,6 +79,8 @@
     "max_uploads": "Riboti skleidinių kiekį",
     "max_uploads_help": "(-1: neriboti)",
     "sequential_download": "Sekvencinis parsiuntimas",
+    "checking_for_update": "Ieškoma atnaujinimų…",
+    "update_check_failed": "Nepavyko patikrinti atnaujinimų ({0}).",
     "state_checking_queued": "Laukia patikrinimo",
     "download_order": "Atsisiuntimo tvarka",
     "download_order_normal": "Įprasta (pirmiausia retos dalys)",

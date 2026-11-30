@@ -64,6 +64,8 @@
     "max_uploads": "अधिकतम अपलोड",
     "max_uploads_help": "(-1: असीमित)",
     "sequential_download": "अनुक्रमिक डाउनलोड",
+    "checking_for_update": "अपडेट की जाँच हो रही है…",
+    "update_check_failed": "अपडेट की जाँच नहीं हो सकी ({0})।",
     "state_checking_queued": "जाँच की कतार में",
     "download_order": "डाउनलोड क्रम",
     "download_order_normal": "सामान्य (पहले दुर्लभ हिस्से)",

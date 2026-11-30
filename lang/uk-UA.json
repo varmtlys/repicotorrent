@@ -85,6 +85,8 @@
     "max_uploads": "Максимум роздач",
     "max_uploads_help": "(-1: необмежено)",
     "sequential_download": "Послідовне завантаження",
+    "checking_for_update": "Перевірка оновлень…",
+    "update_check_failed": "Не вдалося перевірити оновлення ({0}).",
     "state_checking_queued": "У черзі на перевірку",
     "download_order": "Порядок завантаження",
     "download_order_normal": "Звичайний (спершу рідкісні частини)",

@@ -157,12 +157,110 @@ void show_no_update(libpico_mainwnd_t* wnd)
     TaskDialogIndirect(&tdf, nullptr, nullptr, nullptr);
 }
 
+// "Checking for updates..." with a marquee bar while a check asked for from
+// the menu runs; it used to run with nothing on screen at all.
+static HWND g_checkingWnd = nullptr;
+
+static void show_checking(libpico_mainwnd_t* wnd)
+{
+    if (g_checkingWnd) { return; }
+
+    HWND owner = dialog_owner(wnd);
+    UINT const dpi = owner ? GetDpiForWindow(owner) : GetDpiForSystem();
+    auto px = [dpi](int v) { return MulDiv(v, dpi, 96); };
+
+    wchar_t text[DEFAULT_I18N_BUFFER_SIZE];
+    size_t text_len = DEFAULT_I18N_BUFFER_SIZE;
+    libpico_i18n("checking_for_update", text, &text_len);
+
+    RECT area;
+    if (owner) { GetWindowRect(owner, &area); }
+    else { SystemParametersInfoW(SPI_GETWORKAREA, 0, &area, 0); }
+
+    int const w = px(340);
+    int const h = px(120);
+
+    // The system dialog class: a caption and the dialog background, and no
+    // window class of our own. STATIC drew its title as its content.
+    g_checkingWnd = CreateWindowExW(
+        WS_EX_DLGMODALFRAME,
+        L"#32770",
+        L"RePicoTorrent",
+        WS_POPUP | WS_CAPTION | WS_VISIBLE,
+        area.left + (area.right - area.left - w) / 2,
+        area.top + (area.bottom - area.top - h) / 2,
+        w, h,
+        owner, nullptr, nullptr, nullptr);
+
+    if (!g_checkingWnd) { return; }
+
+    NONCLIENTMETRICSW ncm = { sizeof(ncm) };
+    SystemParametersInfoForDpi(SPI_GETNONCLIENTMETRICS, sizeof(ncm), &ncm, 0, dpi);
+    static HFONT font = CreateFontIndirectW(&ncm.lfMessageFont);
+
+    HWND label = CreateWindowExW(0, L"STATIC", text, WS_CHILD | WS_VISIBLE,
+        px(16), px(14), w - px(48), px(20), g_checkingWnd, nullptr, nullptr, nullptr);
+    SendMessageW(label, WM_SETFONT, reinterpret_cast<WPARAM>(font), TRUE);
+
+    HWND bar = CreateWindowExW(0, PROGRESS_CLASSW, nullptr, WS_CHILD | WS_VISIBLE | PBS_MARQUEE,
+        px(16), px(42), w - px(48), px(16), g_checkingWnd, nullptr, nullptr, nullptr);
+    SendMessageW(bar, PBM_SETMARQUEE, TRUE, 30);
+
+    UpdateWindow(g_checkingWnd);
+}
+
+static void hide_checking()
+{
+    if (g_checkingWnd) { DestroyWindow(g_checkingWnd); g_checkingWnd = nullptr; }
+}
+
+static void show_check_failed(libpico_mainwnd_t* wnd, int status)
+{
+    wchar_t format[DEFAULT_I18N_BUFFER_SIZE];
+    size_t format_len = DEFAULT_I18N_BUFFER_SIZE;
+    libpico_i18n("update_check_failed", format, &format_len);
+
+    // A negative status is a WinHTTP error (network), see HttpClient; its
+    // text comes from winhttp.dll in the language of Windows.
+    wchar_t reason[512];
+    if (status < 0)
+    {
+        int const n = swprintf(reason, 512, L"WinHTTP %d: ", -status);
+        DWORD const len = FormatMessageW(FORMAT_MESSAGE_FROM_HMODULE | FORMAT_MESSAGE_IGNORE_INSERTS,
+            GetModuleHandleW(L"winhttp.dll"), static_cast<DWORD>(-status), 0, reason + n, 512 - n, nullptr);
+        // Without a text, drop the ": "; with one, its trailing line break.
+        if (len == 0) { reason[n - 2] = L'\0'; }
+        else { for (wchar_t* e = reason + n + len - 1; e >= reason + n && (*e == L'\r' || *e == L'\n' || *e == L'.'); e--) { *e = L'\0'; } }
+    }
+    else if (status == libpico_http_ok) { swprintf(reason, 512, L"invalid response"); }
+    else { swprintf(reason, 512, L"HTTP %d", status); }
+
+    std::wstring message(format);
+    auto at = message.find(L"{0}");
+    if (at != std::wstring::npos) { message.replace(at, 3, reason); }
+
+    TASKDIALOGCONFIG tdf = { sizeof(TASKDIALOGCONFIG) };
+    tdf.dwCommonButtons = TDCBF_OK_BUTTON;
+    tdf.dwFlags = TDF_POSITION_RELATIVE_TO_WINDOW;
+    tdf.hwndParent = dialog_owner(wnd);
+    tdf.pszMainIcon = TD_WARNING_ICON;
+    tdf.pszMainInstruction = message.c_str();
+    tdf.pszWindowTitle = L"RePicoTorrent";
+
+    TaskDialogIndirect(&tdf, nullptr, nullptr, nullptr);
+}
+
 libpico_result_t parse_response(
     libpico_http_response_t* response,
     libpico_http_status_t status,
     libpico_param_t* user)
 {
     updater_request_data_t* data = reinterpret_cast<updater_request_data_t*>(user);
+
+    if (data->force) { hide_checking(); }
+
+    // A check asked for from the menu always ends with a dialog.
+    bool answered = false;
 
     switch (status)
     {
@@ -263,6 +361,7 @@ libpico_result_t parse_response(
                 }
 
                 g_offeredVersion = version;
+                answered = true;
 
                 show_available_update(
                     data->wnd,
@@ -274,11 +373,17 @@ libpico_result_t parse_response(
             }
             else if (data->force)
             {
+                answered = true;
                 show_no_update(data->wnd);
             }
         }
         break;
     }
+    }
+
+    if (data->force && !answered)
+    {
+        show_check_failed(data->wnd, static_cast<int>(status));
     }
 
     // Allocated per request by make_request; a check every few hours made
@@ -298,6 +403,9 @@ void make_request(libpico_config_t* config, libpico_mainwnd_t* wnd, bool force)
     size_t url_len = 255;
 
     libpico_config_string_get(config, "update_checks.url", url, &url_len);
+
+    if (force) { show_checking(wnd); }
+
     libpico_http_get(url, parse_response, reinterpret_cast<libpico_param_t*>(data));
 }
 

@@ -85,6 +85,8 @@
     "max_uploads": "Unggahan maks",
     "max_uploads_help": "(-1: tidak terbatas)",
     "sequential_download": "Unduh berurutan",
+    "checking_for_update": "Memeriksa pembaruan…",
+    "update_check_failed": "Tidak dapat memeriksa pembaruan ({0}).",
     "state_checking_queued": "Antre untuk diperiksa",
     "download_order": "Urutan unduhan",
     "download_order_normal": "Normal (bagian langka dulu)",

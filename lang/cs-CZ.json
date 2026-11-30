@@ -163,6 +163,8 @@
     "limits": "Limity",
     "ul_limit": "Limity pro odesílání",
     "sequential_download": "Postupné stahování",
+    "checking_for_update": "Hledání aktualizací…",
+    "update_check_failed": "Aktualizace se nepodařilo zkontrolovat ({0}).",
     "state_checking_queued": "Ve frontě na kontrolu",
     "download_order": "Pořadí stahování",
     "download_order_normal": "Normální (nejdřív vzácné části)",

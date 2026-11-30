@@ -1,4 +1,6 @@
 {
+    "checking_for_update": "යාවත්කාලීන පරීක්ෂා කරමින්…",
+    "update_check_failed": "යාවත්කාලීන පරීක්ෂා කළ නොහැකි විය ({0}).",
     "state_checking_queued": "පරීක්ෂාව සඳහා පෝලිමේ",
     "download_order": "බාගැනීමේ පිළිවෙල",
     "download_order_normal": "සාමාන්‍ය (දුර්ලභ කොටස් මුලින්)",

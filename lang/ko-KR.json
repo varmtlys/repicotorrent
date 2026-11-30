@@ -74,6 +74,8 @@
     "max_uploads": "최대 업로드",
     "max_uploads_help": "(-1: 무제한)",
     "sequential_download": "순차 다운로드",
+    "checking_for_update": "업데이트 확인 중…",
+    "update_check_failed": "업데이트를 확인할 수 없습니다 ({0}).",
     "state_checking_queued": "검사 대기 중",
     "download_order": "다운로드 순서",
     "download_order_normal": "보통 (희귀한 조각 먼저)",

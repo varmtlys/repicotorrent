@@ -1,6 +1,8 @@
 {
     "proxy_peer_connections": "Proxy peer konekcije",
     "sequential_download": "Sekvencijalno preuzimanje",
+    "checking_for_update": "Traženje ažuriranja…",
+    "update_check_failed": "Provera ažuriranja nije uspela ({0}).",
     "state_checking_queued": "Čeka proveru",
     "download_order": "Redosled preuzimanja",
     "download_order_normal": "Uobičajeno (prvo retki delovi)",

@@ -70,6 +70,8 @@
     "max_uploads": "المرفوعات القصوى",
     "max_uploads_help": "(1-: لا محدود)",
     "sequential_download": "تحميل تسلسلي",
+    "checking_for_update": "جارٍ البحث عن تحديثات…",
+    "update_check_failed": "تعذّر البحث عن تحديثات ({0}).",
     "state_checking_queued": "في انتظار الفحص",
     "download_order": "ترتيب التنزيل",
     "download_order_normal": "عادي (القطع النادرة أولاً)",

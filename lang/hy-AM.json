@@ -76,6 +76,8 @@
     "max_uploads": "Առավելագույն ներբեռնումներ",
     "max_uploads_help": "(-1: անսահմանափակ)",
     "sequential_download": "Հաջորդական ներբեռնում",
+    "checking_for_update": "Թարմացումների ստուգում…",
+    "update_check_failed": "Չհաջողվեց ստուգել թարմացումները ({0})։",
     "state_checking_queued": "Սպասում է ստուգման",
     "download_order": "Ներբեռնման հերթականություն",
     "download_order_normal": "Սովորական (սկզբում հազվադեպ մասերը)",

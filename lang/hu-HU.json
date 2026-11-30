@@ -75,6 +75,8 @@
     "max_uploads": "Max. feltöltések",
     "max_uploads_help": "(-1: nincs korlát)",
     "sequential_download": "Egymás utáni letöltés",
+    "checking_for_update": "Frissítések keresése…",
+    "update_check_failed": "Nem sikerült frissítéseket keresni ({0}).",
     "state_checking_queued": "Ellenőrzésre vár",
     "download_order": "Letöltési sorrend",
     "download_order_normal": "Normál (előbb a ritka részek)",

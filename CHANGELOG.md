@@ -7,6 +7,10 @@ Versions follow [Semantic Versioning](https://semver.org). A release is a
 
 ### Fixed
 
+- **Help > Check for update** showed nothing while it checked, and nothing
+  at all when the check failed. A **Checking for updates…** window now
+  shows while it runs, and a failed check says why, with the Windows text
+  of the network error.
 - **Download and install** said "no checksum" when the checksum file could
   not be downloaded at all. It now says that the download failed and why,
   tries once more, and the log names the address that failed. Downloads go

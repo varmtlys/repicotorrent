@@ -1,4 +1,6 @@
 {
+    "checking_for_update": "Đang kiểm tra cập nhật…",
+    "update_check_failed": "Không thể kiểm tra cập nhật ({0}).",
     "state_checking_queued": "Đang chờ kiểm tra",
     "download_order": "Thứ tự tải",
     "download_order_normal": "Bình thường (mảnh hiếm trước)",

@@ -70,6 +70,8 @@
     "max_uploads": "Urcări maxime",
     "max_uploads_help": "(-1: nelimitat)",
     "sequential_download": "Descărcare secvențială",
+    "checking_for_update": "Se caută actualizări…",
+    "update_check_failed": "Nu s-au putut căuta actualizări ({0}).",
     "state_checking_queued": "În așteptarea verificării",
     "download_order": "Ordinea descărcării",
     "download_order_normal": "Normală (întâi piesele rare)",

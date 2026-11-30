@@ -67,6 +67,8 @@
     "max_uploads": "Maximale uploads",
     "max_uploads_help": "(-1: onbeperkt)",
     "sequential_download": "Opeenvolgend downloaden",
+    "checking_for_update": "Zoeken naar updates…",
+    "update_check_failed": "Kan niet zoeken naar updates ({0}).",
     "state_checking_queued": "Wacht op controle",
     "download_order": "Downloadvolgorde",
     "download_order_normal": "Normaal (zeldzame stukken eerst)",

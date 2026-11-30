@@ -75,6 +75,8 @@
     "connections": "חיבורים",
     "seed_mode": "מצב העלאה",
     "sequential_download": "הורדה ברצף",
+    "checking_for_update": "מחפש עדכונים…",
+    "update_check_failed": "לא ניתן לבדוק עדכונים ({0}).",
     "state_checking_queued": "ממתין לבדיקה",
     "download_order": "סדר ההורדה",
     "download_order_normal": "רגיל (חלקים נדירים תחילה)",

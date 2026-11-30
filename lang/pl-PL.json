@@ -74,6 +74,8 @@
     "max_uploads": "Maksymalne wysyłania",
     "max_uploads_help": "(-1: nielimitowane)",
     "sequential_download": "Pobieranie sekwencyjne",
+    "checking_for_update": "Sprawdzanie aktualizacji…",
+    "update_check_failed": "Nie udało się sprawdzić aktualizacji ({0}).",
     "state_checking_queued": "W kolejce do sprawdzenia",
     "download_order": "Kolejność pobierania",
     "download_order_normal": "Zwykła (najpierw rzadkie części)",

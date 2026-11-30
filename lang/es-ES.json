@@ -71,6 +71,8 @@
     "max_uploads": "No. máximo de subidas",
     "max_uploads_help": "(-1: ilimitado)",
     "sequential_download": "Descarga secuencial",
+    "checking_for_update": "Buscando actualizaciones…",
+    "update_check_failed": "No se pudieron buscar actualizaciones ({0}).",
     "state_checking_queued": "En cola para comprobar",
     "download_order": "Orden de descarga",
     "download_order_normal": "Normal (primero las piezas raras)",

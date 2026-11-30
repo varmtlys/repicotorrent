@@ -78,6 +78,8 @@
     "max_uploads": "მაქს. ატვირთვები",
     "max_uploads_help": "(-1: ულიმიტო)",
     "sequential_download": "თანმიმდევრული ჩამოტვირთვები",
+    "checking_for_update": "განახლებების შემოწმება…",
+    "update_check_failed": "განახლებების შემოწმება ვერ მოხერხდა ({0}).",
     "state_checking_queued": "ელოდება შემოწმებას",
     "download_order": "ჩამოტვირთვის რიგი",
     "download_order_normal": "ჩვეულებრივი (ჯერ იშვიათი ნაწილები)",

@@ -75,6 +75,8 @@
     "max_uploads": "Mέγιστες αναφορτώσεις",
     "max_uploads_help": "(-1: απεριόριστες)",
     "sequential_download": "Διαδοχική λήψη",
+    "checking_for_update": "Έλεγχος για ενημερώσεις…",
+    "update_check_failed": "Ο έλεγχος για ενημερώσεις απέτυχε ({0}).",
     "state_checking_queued": "Σε αναμονή ελέγχου",
     "download_order": "Σειρά λήψης",
     "download_order_normal": "Κανονική (πρώτα τα σπάνια κομμάτια)",

@@ -69,6 +69,8 @@
     "max_uploads": "Numero massimo di upload",
     "max_uploads_help": "(-1: illimitato)",
     "sequential_download": "Download sequenziale",
+    "checking_for_update": "Ricerca aggiornamenti…",
+    "update_check_failed": "Impossibile cercare aggiornamenti ({0}).",
     "state_checking_queued": "In coda per il controllo",
     "download_order": "Ordine di scaricamento",
     "download_order_normal": "Normale (prima i pezzi rari)",

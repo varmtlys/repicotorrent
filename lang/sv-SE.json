@@ -84,6 +84,8 @@
     "max_uploads": "Max uppladdningar",
     "max_uploads_help": "(-1: obegränsat)",
     "sequential_download": "Sekventiell nedladdning",
+    "checking_for_update": "Söker efter uppdateringar…",
+    "update_check_failed": "Det gick inte att söka efter uppdateringar ({0}).",
     "state_checking_queued": "Köad för kontroll",
     "download_order": "Nedladdningsordning",
     "download_order_normal": "Normal (sällsynta delar först)",

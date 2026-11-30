@@ -52,6 +52,8 @@
     "dl_limit": "Limit sťahovania",
     "ul_limit": "Limit odosielania",
     "sequential_download": "Postupné sťahovanie",
+    "checking_for_update": "Hľadajú sa aktualizácie…",
+    "update_check_failed": "Aktualizácie sa nepodarilo skontrolovať ({0}).",
     "state_checking_queued": "V poradí na kontrolu",
     "download_order": "Poradie sťahovania",
     "download_order_normal": "Normálne (najprv vzácne časti)",

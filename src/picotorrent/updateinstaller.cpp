@@ -104,9 +104,22 @@ static std::string Apply(std::string const& zipData)
 // see HttpClient).
 static std::string describe(int status)
 {
-    return status < 0
-        ? "network error " + std::to_string(-status)
-        : "HTTP " + std::to_string(status);
+    if (status >= 0) { return "HTTP " + std::to_string(status); }
+
+    // The text of a WinHTTP error comes from winhttp.dll.
+    std::string text = "WinHTTP " + std::to_string(-status);
+    wchar_t buf[256];
+    DWORD const len = FormatMessageW(FORMAT_MESSAGE_FROM_HMODULE | FORMAT_MESSAGE_IGNORE_INSERTS,
+        GetModuleHandleW(L"winhttp.dll"), static_cast<DWORD>(-status), 0, buf, 256, nullptr);
+
+    if (len > 0)
+    {
+        std::wstring msg(buf, len);
+        while (!msg.empty() && (msg.back() == L'\r' || msg.back() == L'\n' || msg.back() == L'.')) { msg.pop_back(); }
+        text += ": " + wxString(msg).ToStdString(wxConvUTF8);
+    }
+
+    return text;
 }
 
 // One more try on a network error: the release files come from another host

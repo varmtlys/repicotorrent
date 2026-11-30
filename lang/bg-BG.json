@@ -208,6 +208,8 @@
     "invalid_listen_port": "Недействителен порт. Трябва да бъде число между 1024 и 65535.",
     "max_connections": "Макс. връзки",
     "sequential_download": "Последователно изтегляне",
+    "checking_for_update": "Проверка за обновления…",
+    "update_check_failed": "Проверката за обновления не бе успешна ({0}).",
     "state_checking_queued": "Чака проверка",
     "download_order": "Ред на изтегляне",
     "download_order_normal": "Обичаен (първо редките части)",

@@ -72,6 +72,8 @@
     "max_uploads": "Nombre màxim de pujades",
     "max_uploads_help": "(-1: il·limitat)",
     "sequential_download": "Descarregues seqüencials",
+    "checking_for_update": "S’estan cercant actualitzacions…",
+    "update_check_failed": "No s’han pogut cercar actualitzacions ({0}).",
     "state_checking_queued": "A la cua per comprovar",
     "download_order": "Ordre de baixada",
     "download_order_normal": "Normal (primer les peces rares)",

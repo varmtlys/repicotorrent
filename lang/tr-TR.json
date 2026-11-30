@@ -68,6 +68,8 @@
     "max_uploads": "Maks. Upload",
     "max_uploads_help": "(-1: Limitsiz)",
     "sequential_download": "Ardışık indirme",
+    "checking_for_update": "Güncellemeler denetleniyor…",
+    "update_check_failed": "Güncellemeler denetlenemedi ({0}).",
     "state_checking_queued": "Denetim için sırada",
     "download_order": "İndirme sırası",
     "download_order_normal": "Normal (önce nadir parçalar)",

@@ -78,6 +78,8 @@
     "max_uploads": "Lähetyspaikat",
     "max_uploads_help": "(-1: rajoittamaton)",
     "sequential_download": "Lataa osat järjestyksessä",
+    "checking_for_update": "Etsitään päivityksiä…",
+    "update_check_failed": "Päivitysten tarkistus epäonnistui ({0}).",
     "state_checking_queued": "Jonossa tarkistukseen",
     "download_order": "Latausjärjestys",
     "download_order_normal": "Tavallinen (harvinaiset osat ensin)",

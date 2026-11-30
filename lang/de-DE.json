@@ -64,6 +64,8 @@
     "max_uploads": "Max. Uploads",
     "max_uploads_help": "(-1: kein Limit)",
     "sequential_download": "Sequenzieller DL",
+    "checking_for_update": "Suche nach Updates…",
+    "update_check_failed": "Suche nach Updates fehlgeschlagen ({0}).",
     "state_checking_queued": "Wartet auf Prüfung",
     "download_order": "Download-Reihenfolge",
     "download_order_normal": "Normal (seltene Teile zuerst)",

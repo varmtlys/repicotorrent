@@ -33,6 +33,8 @@
     "dl_limit": "AL limiit",
     "ul_limit": "ÜL limiit",
     "sequential_download": "Järjestikus allalaadimine",
+    "checking_for_update": "Uuenduste otsimine…",
+    "update_check_failed": "Uuendusi ei õnnestunud kontrollida ({0}).",
     "state_checking_queued": "Ootab kontrolli",
     "download_order": "Allalaadimise järjekord",
     "download_order_normal": "Tavaline (enne haruldased osad)",

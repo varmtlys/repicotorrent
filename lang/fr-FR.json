@@ -85,6 +85,8 @@
     "max_uploads": "Nombre maximum de partages",
     "max_uploads_help": "(-1 : illimité)",
     "sequential_download": "Téléchargement séquentiel",
+    "checking_for_update": "Recherche de mises à jour…",
+    "update_check_failed": "Impossible de rechercher les mises à jour ({0}).",
     "state_checking_queued": "En attente de vérification",
     "download_order": "Ordre de téléchargement",
     "download_order_normal": "Normal (pièces rares d’abord)",

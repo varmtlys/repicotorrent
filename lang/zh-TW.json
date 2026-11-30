@@ -1,4 +1,6 @@
 {
+    "checking_for_update": "正在檢查更新…",
+    "update_check_failed": "無法檢查更新（{0}）。",
     "state_checking_queued": "排隊等待檢查",
     "download_order": "下載順序",
     "download_order_normal": "一般（稀有區塊優先）",

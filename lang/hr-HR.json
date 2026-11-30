@@ -207,6 +207,8 @@
     "ip_filter_enabled": "IP filter: ✔️",
     "ip_filter_disabled": "IP filter: ❌",
     "sequential_download": "Sekvencijalno preuzimanje",
+    "checking_for_update": "Traženje ažuriranja…",
+    "update_check_failed": "Provjera ažuriranja nije uspjela ({0}).",
     "state_checking_queued": "Čeka provjeru",
     "download_order": "Redoslijed preuzimanja",
     "download_order_normal": "Uobičajeno (prvo rijetki dijelovi)",
